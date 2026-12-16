@@ -46,14 +46,23 @@ test('admin can access store analytics and manage products', function () {
     $product = Product::firstOrFail();
     $this->assertSame('Batik Kawung', $product->productName);
     $this->assertStringContainsString('/storage/products/', $product->imgURL);
+    $imagePath = substr(parse_url($product->imgURL, PHP_URL_PATH), strlen('/storage/'));
+    Storage::disk('public')->assertExists($imagePath);
 
     $this->put(route('dashboard.products.update', $product), [
         'productName' => 'Batik Kawung Premium',
+        'image' => UploadedFile::fake()->createWithContent(
+            'kawung-premium.png',
+            base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/lxsAAAAASUVORK5CYII='),
+        ),
         'stock' => 5,
         'price' => 300000,
     ])->assertRedirect(route('dashboard.products.index'));
 
-    $this->assertSame('Batik Kawung Premium', $product->fresh()->productName);
+    $updatedProduct = $product->fresh();
+    $this->assertSame('Batik Kawung Premium', $updatedProduct->productName);
+    $updatedImagePath = substr(parse_url($updatedProduct->imgURL, PHP_URL_PATH), strlen('/storage/'));
+    Storage::disk('public')->assertExists($updatedImagePath);
 
     $order = Order::create([
         'orderCode' => 'NB-ADMIN-001',
