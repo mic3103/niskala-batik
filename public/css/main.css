@@ -1,0 +1,1162 @@
+:root {
+    --hero-bg: url('../img/header.png');
+
+    --color-bg-primary: #FAF7F2;
+    --color-bg-secondary: #F2ECE1;
+    --color-surface: #FFFFFF;
+    --color-dark: #1F1510;
+    --color-dark-soft: #2E2019;
+
+    --color-accent: #9E6B3B;
+    --color-accent-hover: #825429;
+    --color-accent-light: rgba(158, 107, 59, 0.12);
+
+    /* Hero & Header Specific Colors*/
+    --color-gold-pill: #D5983E;
+    --color-gold-pill-hover: #C0832A;
+    --color-brown-cta: #4A3626;
+    --color-brown-cta-hover: #38281B;
+
+    --color-text-main: #241B16;
+    --color-text-muted: #63564E;
+    --color-text-light: #FFFFFF;
+    --color-border: rgba(36, 27, 22, 0.1);
+
+    /* Perfont Fontan */
+    --font-display: 'Condiment', cursive;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    /* Layout & Spacing */
+    --container-max: 1180px;
+    --header-height: 82px;
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+
+    /* Shadows & Transitions */
+    --shadow-sm: 0 4px 16px rgba(31, 21, 16, 0.04);
+    --shadow-md: 0 12px 32px rgba(31, 21, 16, 0.08);
+    --shadow-lg: 0 20px 48px rgba(31, 21, 16, 0.12);
+    --transition-base: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --transition-slow: 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height);
+    overflow-x: hidden;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-main);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--transition-base), background-color var(--transition-base), transform var(--transition-base);
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.section-padding {
+    padding-block: clamp(4rem, 8vw, 6.5rem);
+}
+
+
+h2, h3 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--color-dark);
+}
+
+.section-header {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.section-subtitle {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: 0.5rem;
+}
+
+.section-header h2 {
+    font-size: clamp(2.1rem, 4vw, 2.85rem);
+}
+
+.garis {
+    width: 64px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+    margin: 1rem auto 0;
+    border-radius: 99px;
+}
+
+
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--color-gold-pill), #F2C98A);
+    z-index: 1100;
+    transition: width 0.1s linear;
+}
+
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--header-height);
+    z-index: 1000;
+    background-color: transparent;
+    transition: background-color var(--transition-base), box-shadow var(--transition-base), height var(--transition-base);
+}
+
+
+.site-header.scrolled {
+    height: 72px;
+    background-color: rgba(250, 247, 242, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-sm);
+}
+
+.nav-container {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Brand Logo (Sans-serif clean di kiri atas sesuai gambar) */
+.brand-logo {
+    font-family: var(--font-sans);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #FFFFFF;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.site-header.scrolled .brand-logo {
+    color: var(--color-dark);
+    text-shadow: none;
+}
+
+/* Navigation Links */
+.nav-list {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.5rem, 3.2vw, 2.6rem);
+}
+
+.nav-link {
+    position: relative;
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    padding-block: 0.35rem;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.site-header.scrolled .nav-link {
+    color: var(--color-text-main);
+    text-shadow: none;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--color-gold-pill);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--transition-base);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.site-header.scrolled .nav-link:hover,
+.site-header.scrolled .nav-link.active {
+    color: var(--color-accent);
+}
+
+/* Pill-Shaped Gold Login Button */
+.btn-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-gold-pill);
+    color: #FFFFFF;
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 0.52rem 2rem;
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.btn-login:hover {
+    background-color: var(--color-gold-pill-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+/* Mobile Hamburger Toggle */
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.hamburger-line {
+    display: block;
+    width: 100%;
+    height: 2.5px;
+    background-color: #FFFFFF;
+    border-radius: 2px;
+    transition: transform var(--transition-base), opacity var(--transition-base), background-color var(--transition-base);
+}
+
+.site-header.scrolled .hamburger-line {
+    background-color: var(--color-dark);
+}
+
+.nav-toggle[aria-expanded="true"] .hamburger-line:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .hamburger-line:nth-child(2) {
+    opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .hamburger-line:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+}
+
+/* ==========================================================================
+   5. HERO SECTION (LEFT-ALIGNED + CONDIMENT SCRIPT TITLE)
+   ========================================================================== */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 720px;
+    padding-top: calc(var(--header-height) + 2rem);
+    padding-bottom: 4rem;
+    display: flex;
+    align-items: center;
+    background-color: #2A1F17;
+    background-image: var(--hero-bg);
+    background-size: cover;
+    background-position: center center;
+    color: var(--color-text-light);
+    overflow: hidden;
+}
+
+/* Gradasi gelap halus dari kiri & atas agar teks putih dan navbar sangat jelas terbaca */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg, rgba(20, 14, 9, 0.45) 0%, rgba(20, 14, 9, 0.15) 30%, rgba(20, 14, 9, 0.35) 100%),
+        linear-gradient(90deg, rgba(22, 16, 11, 0.68) 0%, rgba(22, 16, 11, 0.35) 55%, rgba(22, 16, 11, 0.12) 100%);
+    pointer-events: none;
+}
+
+.hero-container {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-content {
+    max-width: 580px;
+    text-align: left;
+}
+
+/* Font Judul: Condiment */
+.hero-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(3.6rem, 7.5vw, 5.8rem);
+    line-height: 1.05;
+    color: #FFFFFF;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.42);
+    margin-bottom: 0.75rem;
+}
+
+.hero-tagline {
+    font-family: var(--font-sans);
+    font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+    font-weight: 700;
+    color: #FFFFFF;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    margin-bottom: 0.65rem;
+}
+
+.hero-description {
+    font-family: var(--font-serif);
+    font-size: clamp(1.1rem, 1.7vw, 1.32rem);
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.94);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    max-width: 470px;
+    margin-bottom: 1.85rem;
+}
+
+/* Tombol CTA Persegi Panjang Membulat Cokelat Tua */
+.btn-hero-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-brown-cta);
+    color: #FFFFFF;
+    font-family: var(--font-sans);
+    font-size: 0.96rem;
+    font-weight: 700;
+    padding: 0.85rem 2.75rem;
+    border-radius: 6px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+}
+
+.btn-hero-cta:hover {
+    background-color: var(--color-gold-pill);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.38);
+}
+
+/* ==========================================================================
+   6. GENERAL BUTTONS (OTHER SECTIONS)
+   ========================================================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.85rem 1.75rem;
+    border-radius: 999px;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    min-height: 46px;
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--color-dark);
+    border-color: var(--color-border);
+}
+
+.btn-outline:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    background-color: var(--color-accent-light);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   7. ABOUT & VISION / MISSION SECTION
+   ========================================================================== */
+.about {
+    background-color: var(--color-bg-primary);
+}
+
+.about-overview {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    align-items: center;
+    gap: clamp(1.75rem, 4vw, 3.5rem);
+    background-color: var(--color-surface);
+    padding: clamp(1.75rem, 4vw, 3rem);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 2.25rem;
+}
+
+.about-logo-frame {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 1.25rem;
+}
+
+.about-logo-frame img.logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.lead-text {
+    font-size: clamp(1.05rem, 1.5vw, 1.18rem);
+    color: var(--color-text-main);
+    line-height: 1.8;
+}
+
+.vm {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+}
+
+.vm-card {
+    background-color: var(--color-surface);
+    padding: clamp(1.75rem, 3.5vw, 2.5rem);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.vm-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(158, 107, 59, 0.35);
+}
+
+.vm-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-accent-light);
+    color: var(--color-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+}
+
+.vm-card h3 {
+    font-size: 1.75rem;
+    margin-bottom: 0.85rem;
+}
+
+.vm-card p {
+    color: var(--color-text-muted);
+}
+
+.misi-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+.misi-list li {
+    position: relative;
+    padding-left: 1.4rem;
+}
+
+.misi-list li::before {
+    content: '❖';
+    position: absolute;
+    left: 0;
+    top: 0.1rem;
+    font-size: 0.72rem;
+    color: var(--color-accent);
+}
+
+/* ==========================================================================
+   8. PRODUCTS SECTION
+   ========================================================================== */
+.product {
+    background-color: var(--color-bg-secondary);
+}
+
+.prdkcontainer {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+}
+
+.prdk {
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.prdk:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
+
+.prdk-media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background-color: #E7DEC8;
+    overflow: hidden;
+}
+
+.prdk-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.prdk:hover .prdk-media img {
+    transform: scale(1.06);
+}
+
+.prdk-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.prdk-tag {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-accent);
+    margin-bottom: 0.35rem;
+}
+
+.katalog_produk {
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--color-dark);
+    margin-bottom: 1rem;
+}
+
+.prdk-link {
+    margin-top: auto;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.prdk-link:hover {
+    color: var(--color-accent-hover);
+    gap: 0.55rem;
+}
+
+.section-cta {
+    text-align: center;
+    margin-top: 2.75rem;
+}
+
+/* ==========================================================================
+   9. SPONSOR SECTION
+   ========================================================================== */
+.sponsor {
+    background-color: var(--color-bg-primary);
+}
+
+.sponsorcontainer {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.spons {
+    position: relative;
+    height: 120px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.spons:hover {
+    transform: translateY(-3px);
+    border-color: rgba(158, 107, 59, 0.4);
+    box-shadow: var(--shadow-md);
+}
+
+.spons img {
+    max-height: 64px;
+    width: auto;
+    filter: grayscale(100%);
+    opacity: 0.75;
+    transition: filter var(--transition-base), opacity var(--transition-base);
+}
+
+.spons:hover img {
+    filter: grayscale(0%);
+    opacity: 1;
+}
+
+/* ==========================================================================
+   10. EMPTY IMAGE FALLBACK STYLING
+   ========================================================================== */
+img[src=""],
+img:not([src]) {
+    display: none;
+}
+
+.img-fallback {
+    display: none;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    color: var(--color-accent);
+    user-select: none;
+}
+
+img[src=""] + .img-fallback,
+img:not([src]) + .img-fallback {
+    display: flex;
+}
+
+.logo-fallback .fallback-emblem {
+    font-size: 2.25rem;
+    margin-bottom: 0.35rem;
+}
+
+.logo-fallback .fallback-label {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    font-size: 0.85rem;
+    color: var(--color-dark);
+}
+
+.product-fallback {
+    background: linear-gradient(135deg, #EFE7D8 0%, #DFD1B8 100%);
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-dark-soft);
+    padding: 1rem;
+}
+
+.sponsor-fallback {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   11. FOOTER
+   ========================================================================== */
+.site-footer {
+    background-color: var(--color-dark);
+    color: rgba(248, 244, 238, 0.75);
+    padding-block: 3.5rem 2.5rem;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+/* Menjaga layout tetap sejajar dengan .container utama */
+.site-footer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2rem;
+}
+
+/* Jika ingin konten footer tetap berada dalam batas max-width 1180px tanpa mengubah HTML */
+.site-footer > .left-footer,
+.site-footer > .right-footer {
+    width: 100%;
+}
+
+@media (min-width: 1181px) {
+    .site-footer {
+        padding-inline: calc((100vw - var(--container-max)) / 2 + 2.5rem);
+    }
+}
+
+.left-footer {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.left-footer .logo {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+}
+
+.footer-brand .brand-text {
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #FFFFFF;
+}
+
+.footer-brand .brand-text span {
+    color: var(--color-gold-pill);
+}
+
+.footer-brand p {
+    font-size: 0.92rem;
+    margin-top: 0.35rem;
+    color: rgba(248, 244, 238, 0.65);
+}
+
+.right-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    gap: 1rem;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 1.75rem;
+    font-size: 0.94rem;
+    font-weight: 500;
+}
+
+.footer-links a {
+    position: relative;
+    color: rgba(248, 244, 238, 0.85);
+}
+
+.footer-links a:hover {
+    color: var(--color-gold-pill);
+}
+
+.copyright {
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.85rem;
+    color: rgba(248, 244, 238, 0.55);
+}
+
+/* ==========================================================================
+   12. SCROLL REVEAL ANIMATIONS & REDUCED MOTION
+   ========================================================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition:
+        opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+/* Variasi Arah Animasi On-Scroll */
+.reveal[data-reveal="fade-left"] {
+    transform: translateX(-36px);
+}
+
+.reveal[data-reveal="fade-right"] {
+    transform: translateX(36px);
+}
+
+.reveal[data-reveal="zoom-in"] {
+    transform: scale(0.94) translateY(16px);
+}
+
+/* State Saat Masuk Viewport */
+.reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Hapus delay setelah animasi masuk selesai agar hover card tetap instan */
+.reveal.reveal-done {
+    transition-delay: 0ms !important;
+    transition:
+        transform var(--transition-base),
+        box-shadow var(--transition-base),
+        border-color var(--transition-base);
+}
+
+/* Animasi Garis Pemisah Section */
+.section-header .garis {
+    transform: scaleX(0);
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+
+.section-header.is-visible .garis {
+    transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal,
+    .reveal[data-reveal] {
+        opacity: 1;
+        transform: none;
+    }
+
+    .section-header .garis {
+        transform: scaleX(1);
+    }
+}
+
+/* ==========================================================================
+   13. RESPONSIVE MEDIA QUERIES (TABLET & MOBILE)
+   ========================================================================== */
+@media (max-width: 960px) {
+    .prdkcontainer {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-toggle {
+        display: flex;
+    }
+
+    .primary-nav {
+        position: fixed;
+        top: var(--header-height);
+        left: 0;
+        width: 100%;
+        background-color: var(--color-bg-primary);
+        border-bottom: 1px solid var(--color-border);
+        box-shadow: var(--shadow-md);
+        padding: 1.5rem;
+        transform: translateY(-120%);
+        opacity: 0;
+        visibility: hidden;
+        transition: transform var(--transition-base), opacity var(--transition-base), visibility var(--transition-base);
+    }
+
+    .primary-nav.open {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+    }
+
+    .nav-link {
+        display: block;
+        color: var(--color-text-main);
+        text-shadow: none;
+        padding: 0.65rem 0.5rem;
+        font-size: 1.05rem;
+    }
+
+    .nav-action {
+        margin-top: 0.5rem;
+    }
+
+    .btn-login {
+        width: 100%;
+        text-align: center;
+    }
+
+    .hero {
+        min-height: 85vh;
+    }
+
+    .about-overview {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .about-logo-frame {
+        max-width: 180px;
+        margin-inline: auto;
+    }
+
+    .vm,
+    .prdkcontainer,
+    .sponsorcontainer {
+        grid-template-columns: 1fr;
+    }
+}
+
+.profile-menu {
+    position: relative;
+}
+
+.profile-button {
+    display: block;
+    width: 46px;
+    height: 46px;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    cursor: pointer;
+    overflow: hidden;
+    list-style: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.profile-button::-webkit-details-marker {
+    display: none;
+}
+
+.profile-button img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-dropdown {
+    position: absolute;
+    top: calc(100% + 0.65rem);
+    right: 0;
+    min-width: 140px;
+    padding: 0.4rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-md);
+}
+
+.profile-dropdown button {
+    width: 100%;
+    padding: 0.65rem 0.8rem;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-text-main);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.profile-dropdown button:hover {
+    background: var(--color-bg-secondary);
+}
+
+.auth-page {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 15% 20%, rgba(213, 152, 62, 0.1), transparent 34rem),
+        var(--color-bg-primary);
+}
+
+.auth-main {
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+    padding: calc(var(--header-height) + 2rem) 1.25rem 3rem;
+}
+
+.auth-card {
+    width: min(100%, 480px);
+    padding: clamp(1.5rem, 5vw, 2.75rem);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-lg);
+}
+
+.auth-heading {
+    margin-bottom: 1.75rem;
+    text-align: center;
+}
+
+.auth-heading .section-subtitle {
+    margin-bottom: 0.25rem;
+}
+
+.auth-title {
+    margin-bottom: 0.45rem;
+    color: var(--color-dark);
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 7vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.auth-heading p {
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+}
+
+.auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.35rem;
+    margin-bottom: 1.5rem;
+    padding: 0.3rem;
+    border-radius: 999px;
+    background: var(--color-bg-secondary);
+}
+
+.auth-tab {
+    padding: 0.65rem 1rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-text-muted);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.auth-tab[aria-selected="true"] {
+    background: var(--color-brown-cta);
+    color: var(--color-text-light);
+    box-shadow: var(--shadow-sm);
+}
+
+.auth-panel[hidden] {
+    display: none;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-form > label:not(.remember-option) {
+    margin: 0 0 0.4rem;
+    color: var(--color-dark-soft);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.auth-form > input {
+    width: 100%;
+    margin-bottom: 1rem;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid rgba(36, 27, 22, 0.18);
+    border-radius: var(--radius-sm);
+    background: #fffdfa;
+    color: var(--color-text-main);
+    font: inherit;
+}
+
+.auth-form > input:focus {
+    border-color: var(--color-accent);
+    outline: 3px solid var(--color-accent-light);
+}
+
+.remember-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0.1rem 0 1.2rem;
+    color: var(--color-text-muted);
+    font-size: 0.88rem;
+    cursor: pointer;
+}
+
+.remember-option input {
+    accent-color: var(--color-accent);
+}
+
+.auth-submit {
+    width: 100%;
+    padding: 0.82rem 1rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-gold-pill);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color var(--transition-base), transform var(--transition-base);
+}
+
+.auth-submit:hover {
+    background: var(--color-gold-pill-hover);
+    transform: translateY(-2px);
+}
+
+.auth-error {
+    margin: -0.75rem 0 0.9rem;
+    color: #a83232;
+    font-size: 0.82rem;
+}
+
+@media (max-width: 768px) {
+    .profile-button {
+        border-color: var(--color-accent);
+    }
+
+    .profile-menu {
+        width: fit-content;
+        margin-inline: auto;
+    }
+}
