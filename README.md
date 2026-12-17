@@ -105,15 +105,25 @@ Jika ingin menjalankan proyek ini di komputer lokal:
 
 | Halaman Utama | Katalog & Keranjang |
 | :---: | :---: |
-| ![Home](docs/screenshot-home.png) | ![Catalog](docs/screenshot-catalog.png) |
+| ![Home](/docs/Screenshot%202026-12-17%20184436.png) | ![Catalog](docs/Screenshot%202026-12-17%20184513.png) |
 
-*(Ganti path gambar dengan screenshot asli aplikasimu)*
+---
+**Kredensial untuk full fitur:**
+
+User:
+Username: dummy1
+Password: dummy123
+
+Admin:
+Username: admin
+Password: admin123
 
 ---
 
 ## 📄 Lisensi
 
 Proyek ini dibuat untuk keperluan kompetisi oleh tim **SAYA AKAN LAWAN!**.
+©2026 SAYA AKAN LAWAN, UNIVERSITAS BINA NUSANTARA
 
 ---
 
